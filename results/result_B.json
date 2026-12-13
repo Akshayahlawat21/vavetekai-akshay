@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0",
+  "scene_id": "B",
+  "request": "Use case B obstacles and limit altitude to 4 m.",
+  "status": "ok",
+  "preference": "shortest",
+  "constraints_applied": {
+    "start": [
+      1.0,
+      5.0,
+      2.0
+    ],
+    "goal": [
+      9.0,
+      5.0,
+      2.0
+    ],
+    "max_altitude": 4.0,
+    "max_distance": 30.0,
+    "clearance": 0.5,
+    "obstacle_ids": [
+      "O1",
+      "O2"
+    ]
+  },
+  "routes": [
+    {
+      "id": "R1",
+      "rank": 1,
+      "waypoints": [
+        [
+          1.0,
+          5.0,
+          2.0
+        ],
+        [
+          3.45,
+          2.5,
+          2.0
+        ],
+        [
+          6.55,
+          2.5,
+          2.0
+        ],
+        [
+          9.0,
+          5.0,
+          2.0
+        ]
+      ],
+      "length_m": 10.101,
+      "min_clearance_m": 0.5,
+      "validation": {
+        "status": "valid",
+        "checks": {
+          "obstacle_clearance": true,
+          "bounds": true,
+          "altitude": true,
+          "distance": true
+        }
+      }
+    },
+    {
+      "id": "R2",
+      "rank": 2,
+      "waypoints": [
+        [
+          1.0,
+          5.0,
+          2.0
+        ],
+        [
+          3.45,
+          7.55,
+          2.0
+        ],
+        [
+          6.55,
+          7.55,
+          2.0
+        ],
+        [
+          9.0,
+          5.0,
+          2.0
+        ]
+      ],
+      "length_m": 10.172,
+      "min_clearance_m": 0.55,
+      "validation": {
+        "status": "valid",
+        "checks": {
+          "obstacle_clearance": true,
+          "bounds": true,
+          "altitude": true,
+          "distance": true
+        }
+      }
+    },
+    {
+      "id": "R3",
+      "rank": 3,
+      "waypoints": [
+        [
+          1.0,
+          5.0,
+          2.0
+        ],
+        [
+          1.0,
+          7.0,
+          4.0
+        ],
+        [
+          5.0,
+          7.85,
+          4.0
+        ],
+        [
+          9.0,
+          7.0,
+          4.0
+        ],
+        [
+          9.0,
+          5.0,
+          2.0
+        ]
+      ],
+      "length_m": 13.835,
+      "min_clearance_m": 0.624,
+      "validation": {
+        "status": "valid",
+        "checks": {
+          "obstacle_clearance": true,
+          "bounds": true,
+          "altitude": true,
+          "distance": true
+        }
+      }
+    }
+  ],
+  "recommended_route_id": "R1",
+  "attempts": 1,
+  "max_attempts": 12,
+  "explanation": "Recommended route R1 (preference: shortest) among 3 distinct valid route(s): length 10.101 m, minimum clearance 0.500 m (1 attempt(s), 0 rejected)."
+}

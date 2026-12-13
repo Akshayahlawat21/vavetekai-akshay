@@ -1,0 +1,249 @@
+{
+  "base_scene_path": "datasets\\case_a.json",
+  "scene": {
+    "id": "B",
+    "bounds": {
+      "min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max": [
+        10.0,
+        10.0,
+        10.0
+      ]
+    },
+    "start": [
+      1.0,
+      5.0,
+      2.0
+    ],
+    "goal": [
+      9.0,
+      5.0,
+      2.0
+    ],
+    "max_altitude": 4.0,
+    "max_distance": 30.0,
+    "clearance": 0.5,
+    "obstacles": [
+      {
+        "id": "O1",
+        "min": [
+          4.0,
+          3.0,
+          0.0
+        ],
+        "max": [
+          6.0,
+          7.0,
+          5.0
+        ]
+      },
+      {
+        "id": "O2",
+        "min": [
+          4.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          6.0,
+          2.0,
+          9.0
+        ]
+      }
+    ],
+    "preference": "clearance"
+  },
+  "last_result": {
+    "schema_version": "1.0",
+    "scene_id": "B",
+    "request": "Now find the route with the greatest clearance among the feasible routes.",
+    "status": "ok",
+    "preference": "clearance",
+    "constraints_applied": {
+      "start": [
+        1.0,
+        5.0,
+        2.0
+      ],
+      "goal": [
+        9.0,
+        5.0,
+        2.0
+      ],
+      "max_altitude": 4.0,
+      "max_distance": 30.0,
+      "clearance": 0.5,
+      "obstacle_ids": [
+        "O1",
+        "O2"
+      ]
+    },
+    "routes": [
+      {
+        "id": "R1",
+        "rank": 1,
+        "waypoints": [
+          [
+            1.0,
+            5.0,
+            2.0
+          ],
+          [
+            1.0,
+            8.5,
+            2.0
+          ],
+          [
+            2.5,
+            10.0,
+            2.0
+          ],
+          [
+            7.5,
+            10.0,
+            2.0
+          ],
+          [
+            9.0,
+            8.5,
+            2.0
+          ],
+          [
+            9.0,
+            5.0,
+            2.0
+          ]
+        ],
+        "length_m": 16.243,
+        "min_clearance_m": 3.0,
+        "validation": {
+          "status": "valid",
+          "checks": {
+            "obstacle_clearance": true,
+            "bounds": true,
+            "altitude": true,
+            "distance": true
+          }
+        }
+      },
+      {
+        "id": "R2",
+        "rank": 2,
+        "waypoints": [
+          [
+            1.0,
+            5.0,
+            2.0
+          ],
+          [
+            1.0,
+            8.5,
+            4.0
+          ],
+          [
+            2.5,
+            10.0,
+            4.0
+          ],
+          [
+            7.5,
+            10.0,
+            4.0
+          ],
+          [
+            9.0,
+            8.5,
+            4.0
+          ],
+          [
+            9.0,
+            5.0,
+            2.0
+          ]
+        ],
+        "length_m": 17.305,
+        "min_clearance_m": 3.0,
+        "validation": {
+          "status": "valid",
+          "checks": {
+            "obstacle_clearance": true,
+            "bounds": true,
+            "altitude": true,
+            "distance": true
+          }
+        }
+      },
+      {
+        "id": "R3",
+        "rank": 3,
+        "waypoints": [
+          [
+            1.0,
+            5.0,
+            2.0
+          ],
+          [
+            1.0,
+            10.0,
+            0.0
+          ],
+          [
+            9.0,
+            10.0,
+            0.0
+          ],
+          [
+            9.0,
+            5.0,
+            2.0
+          ]
+        ],
+        "length_m": 18.77,
+        "min_clearance_m": 3.0,
+        "validation": {
+          "status": "valid",
+          "checks": {
+            "obstacle_clearance": true,
+            "bounds": true,
+            "altitude": true,
+            "distance": true
+          }
+        }
+      }
+    ],
+    "recommended_route_id": "R1",
+    "attempts": 1,
+    "max_attempts": 12,
+    "explanation": "Recommended route R1 (preference: clearance) among 3 distinct valid route(s): length 16.243 m, minimum clearance 3.000 m (1 attempt(s), 0 rejected)."
+  },
+  "history": [
+    {
+      "request": "Find three routes and recommend the shortest.",
+      "status": "ok",
+      "preference": "shortest",
+      "recommended_route_id": "R1",
+      "valid_route_count": 3,
+      "attempts": 1
+    },
+    {
+      "request": "Use case B obstacles and limit altitude to 4 m.",
+      "status": "ok",
+      "preference": "shortest",
+      "recommended_route_id": "R1",
+      "valid_route_count": 3,
+      "attempts": 1
+    },
+    {
+      "request": "Now find the route with the greatest clearance among the feasible routes.",
+      "status": "ok",
+      "preference": "clearance",
+      "recommended_route_id": "R1",
+      "valid_route_count": 3,
+      "attempts": 1
+    }
+  ]
+}

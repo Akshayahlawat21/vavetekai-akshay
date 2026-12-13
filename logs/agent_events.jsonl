@@ -1,0 +1,130 @@
+{"timestamp": "2026-12-13T13:44:40.412296+00:00", "event": "run_started", "scene_path": "datasets/case_a.json", "request": "Find three routes and recommend the shortest.", "session_path": "sessions/session.json"}
+{"timestamp": "2026-12-13T13:44:40.417299+00:00", "event": "tool_call", "tool": "update_constraints", "arguments": {"preference": "shortest"}}
+{"timestamp": "2026-12-13T13:44:40.417299+00:00", "event": "tool_result", "tool": "update_constraints", "retry_attempt": 0, "ok": true, "summary": "updated=['preference=shortest']"}
+{"timestamp": "2026-12-13T13:44:40.417299+00:00", "event": "tool_call", "tool": "check_feasibility", "arguments": {}}
+{"timestamp": "2026-12-13T13:44:40.428299+00:00", "event": "tool_result", "tool": "check_feasibility", "retry_attempt": 0, "ok": true, "summary": "proven_infeasible=False code=None"}
+{"timestamp": "2026-12-13T13:44:40.429300+00:00", "event": "tool_call", "tool": "generate_routes", "arguments": {"strategy": "direct", "max_candidates": 1}}
+{"timestamp": "2026-12-13T13:44:40.430301+00:00", "event": "tool_result", "tool": "generate_routes", "retry_attempt": 0, "ok": true, "summary": "attempt=1 strategy=direct cands=1"}
+{"timestamp": "2026-12-13T13:44:40.430301+00:00", "event": "tool_call", "tool": "validate_routes", "arguments": {}}
+{"timestamp": "2026-12-13T13:44:40.430301+00:00", "event": "route_validation", "attempt": 1, "route_id": "X1", "valid": false, "failed_checks": ["obstacle_clearance"], "reason": "Segment 0 ([1.0, 5.0, 2.0] -> [9.0, 5.0, 2.0]) passes within 0.0000 m of obstacle 'O1' (< 0.5 m)."}
+{"timestamp": "2026-12-13T13:44:40.431302+00:00", "event": "tool_result", "tool": "validate_routes", "retry_attempt": 0, "ok": true, "summary": "accepted=0 rejected=1 total_valid=0"}
+{"timestamp": "2026-12-13T13:44:40.431302+00:00", "event": "tool_call", "tool": "generate_routes", "arguments": {"strategy": "visibility_graph", "max_candidates": 3}}
+{"timestamp": "2026-12-13T13:44:43.430028+00:00", "event": "tool_result", "tool": "generate_routes", "retry_attempt": 0, "ok": true, "summary": "attempt=2 strategy=visibility_graph cands=3"}
+{"timestamp": "2026-12-13T13:44:43.430028+00:00", "event": "tool_call", "tool": "validate_routes", "arguments": {}}
+{"timestamp": "2026-12-13T13:44:43.431029+00:00", "event": "route_validation", "attempt": 2, "route_id": "V1", "valid": true, "distinct": true, "length_m": 10.172, "min_clearance_m": 0.55}
+{"timestamp": "2026-12-13T13:44:43.446039+00:00", "event": "route_validation", "attempt": 2, "route_id": "V2", "valid": true, "distinct": true, "length_m": 10.172, "min_clearance_m": 0.55}
+{"timestamp": "2026-12-13T13:44:43.475179+00:00", "event": "route_validation", "attempt": 2, "route_id": "V3", "valid": true, "distinct": true, "length_m": 11.727, "min_clearance_m": 0.55}
+{"timestamp": "2026-12-13T13:44:43.476179+00:00", "event": "tool_result", "tool": "validate_routes", "retry_attempt": 0, "ok": true, "summary": "accepted=3 rejected=0 total_valid=3"}
+{"timestamp": "2026-12-13T13:44:43.477180+00:00", "event": "tool_call", "tool": "rank_routes", "arguments": {}}
+{"timestamp": "2026-12-13T13:44:43.477180+00:00", "event": "tool_result", "tool": "rank_routes", "retry_attempt": 0, "ok": true, "summary": "recommended=R1 count=3"}
+{"timestamp": "2026-12-13T13:44:43.535331+00:00", "event": "decision_summary", "scene_id": "A", "status": "ok", "preference": "shortest", "recommended_route_id": "R1", "valid_routes": 3, "rejected_routes": 1, "attempts": 2, "explanation": "Recommended route R1 (preference: shortest) among 3 distinct valid route(s): length 10.172 m with minimum obstacle clearance 0.550 m (evaluated across 2 planning attempt(s), 1 invalid candidate(s) rejected)."}
+{"timestamp": "2026-12-13T13:44:44.562148+00:00", "event": "run_started", "scene_path": "datasets/case_a.json", "request": "Use case B obstacles and limit altitude to 4 m.", "session_path": "sessions/session.json"}
+{"timestamp": "2026-12-13T13:44:44.567153+00:00", "event": "tool_call", "tool": "update_constraints", "arguments": {"obstacles_from_case": "case B", "max_altitude": 4.0}}
+{"timestamp": "2026-12-13T13:44:44.569145+00:00", "event": "tool_result", "tool": "update_constraints", "retry_attempt": 0, "ok": true, "summary": "updated=['obstacles=case B', 'max_altitude=4.0']"}
+{"timestamp": "2026-12-13T13:44:44.570145+00:00", "event": "tool_call", "tool": "check_feasibility", "arguments": {}}
+{"timestamp": "2026-12-13T13:44:44.576278+00:00", "event": "tool_result", "tool": "check_feasibility", "retry_attempt": 0, "ok": true, "summary": "proven_infeasible=False code=None"}
+{"timestamp": "2026-12-13T13:44:44.577278+00:00", "event": "tool_call", "tool": "generate_routes", "arguments": {"strategy": "direct", "max_candidates": 1}}
+{"timestamp": "2026-12-13T13:44:44.577278+00:00", "event": "tool_result", "tool": "generate_routes", "retry_attempt": 0, "ok": true, "summary": "attempt=1 strategy=direct cands=1"}
+{"timestamp": "2026-12-13T13:44:44.578279+00:00", "event": "tool_call", "tool": "validate_routes", "arguments": {}}
+{"timestamp": "2026-12-13T13:44:44.578279+00:00", "event": "route_validation", "attempt": 1, "route_id": "X1", "valid": false, "failed_checks": ["obstacle_clearance"], "reason": "Segment 0 ([1.0, 5.0, 2.0] -> [9.0, 5.0, 2.0]) passes within 0.0000 m of obstacle 'O1' (< 0.5 m)."}
+{"timestamp": "2026-12-13T13:44:44.578279+00:00", "event": "tool_result", "tool": "validate_routes", "retry_attempt": 0, "ok": true, "summary": "accepted=0 rejected=1 total_valid=0"}
+{"timestamp": "2026-12-13T13:44:44.579282+00:00", "event": "tool_call", "tool": "generate_routes", "arguments": {"strategy": "visibility_graph", "max_candidates": 3}}
+{"timestamp": "2026-12-13T13:44:47.999335+00:00", "event": "tool_result", "tool": "generate_routes", "retry_attempt": 0, "ok": true, "summary": "attempt=2 strategy=visibility_graph cands=3"}
+{"timestamp": "2026-12-13T13:44:48.000325+00:00", "event": "tool_call", "tool": "validate_routes", "arguments": {}}
+{"timestamp": "2026-12-13T13:44:48.000325+00:00", "event": "route_validation", "attempt": 2, "route_id": "V1", "valid": true, "distinct": true, "length_m": 10.101, "min_clearance_m": 0.5}
+{"timestamp": "2026-12-13T13:44:48.016340+00:00", "event": "route_validation", "attempt": 2, "route_id": "V2", "valid": true, "distinct": true, "length_m": 10.172, "min_clearance_m": 0.55}
+{"timestamp": "2026-12-13T13:44:48.051511+00:00", "event": "route_validation", "attempt": 2, "route_id": "V3", "valid": true, "distinct": true, "length_m": 13.835, "min_clearance_m": 0.624}
+{"timestamp": "2026-12-13T13:44:48.052501+00:00", "event": "tool_result", "tool": "validate_routes", "retry_attempt": 0, "ok": true, "summary": "accepted=3 rejected=0 total_valid=3"}
+{"timestamp": "2026-12-13T13:44:48.052501+00:00", "event": "tool_call", "tool": "rank_routes", "arguments": {}}
+{"timestamp": "2026-12-13T13:44:48.053503+00:00", "event": "tool_result", "tool": "rank_routes", "retry_attempt": 0, "ok": true, "summary": "recommended=R1 count=3"}
+{"timestamp": "2026-12-13T13:44:48.109452+00:00", "event": "decision_summary", "scene_id": "B", "status": "ok", "preference": "shortest", "recommended_route_id": "R1", "valid_routes": 3, "rejected_routes": 1, "attempts": 2, "explanation": "Recommended route R1 (preference: shortest) among 3 distinct valid route(s): length 10.101 m with minimum obstacle clearance 0.500 m (evaluated across 2 planning attempt(s), 1 invalid candidate(s) rejected)."}
+{"timestamp": "2026-12-13T13:44:49.121462+00:00", "event": "run_started", "scene_path": "datasets/case_a.json", "request": "Now find the route with the greatest clearance among the feasible routes.", "session_path": "sessions/session.json"}
+{"timestamp": "2026-12-13T13:44:49.128469+00:00", "event": "tool_call", "tool": "update_constraints", "arguments": {"preference": "clearance"}}
+{"timestamp": "2026-12-13T13:44:49.128469+00:00", "event": "tool_result", "tool": "update_constraints", "retry_attempt": 0, "ok": true, "summary": "updated=['preference=clearance']"}
+{"timestamp": "2026-12-13T13:44:49.129470+00:00", "event": "tool_call", "tool": "check_feasibility", "arguments": {}}
+{"timestamp": "2026-12-13T13:44:49.137476+00:00", "event": "tool_result", "tool": "check_feasibility", "retry_attempt": 0, "ok": true, "summary": "proven_infeasible=False code=None"}
+{"timestamp": "2026-12-13T13:44:49.137476+00:00", "event": "tool_call", "tool": "generate_routes", "arguments": {"strategy": "direct", "max_candidates": 1}}
+{"timestamp": "2026-12-13T13:44:49.138477+00:00", "event": "tool_result", "tool": "generate_routes", "retry_attempt": 0, "ok": true, "summary": "attempt=1 strategy=direct cands=1"}
+{"timestamp": "2026-12-13T13:44:49.138477+00:00", "event": "tool_call", "tool": "validate_routes", "arguments": {}}
+{"timestamp": "2026-12-13T13:44:49.139478+00:00", "event": "route_validation", "attempt": 1, "route_id": "X1", "valid": false, "failed_checks": ["obstacle_clearance"], "reason": "Segment 0 ([1.0, 5.0, 2.0] -> [9.0, 5.0, 2.0]) passes within 0.0000 m of obstacle 'O1' (< 0.5 m)."}
+{"timestamp": "2026-12-13T13:44:49.139478+00:00", "event": "tool_result", "tool": "validate_routes", "retry_attempt": 0, "ok": true, "summary": "accepted=0 rejected=1 total_valid=0"}
+{"timestamp": "2026-12-13T13:44:49.140479+00:00", "event": "tool_call", "tool": "generate_routes", "arguments": {"strategy": "visibility_graph", "max_candidates": 3}}
+{"timestamp": "2026-12-13T13:44:51.246242+00:00", "event": "tool_result", "tool": "generate_routes", "retry_attempt": 0, "ok": true, "summary": "attempt=2 strategy=visibility_graph cands=3"}
+{"timestamp": "2026-12-13T13:44:51.246242+00:00", "event": "tool_call", "tool": "validate_routes", "arguments": {}}
+{"timestamp": "2026-12-13T13:44:51.247385+00:00", "event": "route_validation", "attempt": 2, "route_id": "V1", "valid": true, "distinct": true, "length_m": 16.243, "min_clearance_m": 3.0}
+{"timestamp": "2026-12-13T13:44:51.274618+00:00", "event": "route_validation", "attempt": 2, "route_id": "V2", "valid": true, "distinct": true, "length_m": 17.305, "min_clearance_m": 3.0}
+{"timestamp": "2026-12-13T13:44:51.340108+00:00", "event": "route_validation", "attempt": 2, "route_id": "V3", "valid": true, "distinct": true, "length_m": 18.77, "min_clearance_m": 3.0}
+{"timestamp": "2026-12-13T13:44:51.340108+00:00", "event": "tool_result", "tool": "validate_routes", "retry_attempt": 0, "ok": true, "summary": "accepted=3 rejected=0 total_valid=3"}
+{"timestamp": "2026-12-13T13:44:51.341108+00:00", "event": "tool_call", "tool": "rank_routes", "arguments": {}}
+{"timestamp": "2026-12-13T13:44:51.342109+00:00", "event": "tool_result", "tool": "rank_routes", "retry_attempt": 0, "ok": true, "summary": "recommended=R1 count=3"}
+{"timestamp": "2026-12-13T13:44:51.398400+00:00", "event": "decision_summary", "scene_id": "B", "status": "ok", "preference": "clearance", "recommended_route_id": "R1", "valid_routes": 3, "rejected_routes": 1, "attempts": 2, "explanation": "Recommended route R1 (preference: clearance) among 3 distinct valid route(s): length 16.243 m with minimum obstacle clearance 3.000 m (evaluated across 2 planning attempt(s), 1 invalid candidate(s) rejected)."}
+{"timestamp": "2026-12-13T13:44:52.307120+00:00", "event": "run_started", "scene_path": "datasets/case_c.json", "request": "Find three routes and recommend the shortest.", "session_path": null}
+{"timestamp": "2026-12-13T13:44:52.311123+00:00", "event": "tool_call", "tool": "update_constraints", "arguments": {"preference": "shortest"}}
+{"timestamp": "2026-12-13T13:44:52.312123+00:00", "event": "tool_result", "tool": "update_constraints", "retry_attempt": 0, "ok": true, "summary": "updated=['preference=shortest']"}
+{"timestamp": "2026-12-13T13:44:52.312123+00:00", "event": "tool_call", "tool": "check_feasibility", "arguments": {}}
+{"timestamp": "2026-12-13T13:44:52.313116+00:00", "event": "tool_result", "tool": "check_feasibility", "retry_attempt": 0, "ok": true, "summary": "proven_infeasible=True code=WALL_SEPARATES_START_GOAL"}
+{"timestamp": "2026-12-13T13:44:52.363170+00:00", "event": "decision_summary", "scene_id": "C", "status": "infeasible", "preference": "shortest", "recommended_route_id": null, "valid_routes": 0, "rejected_routes": 0, "attempts": 0, "explanation": "Navigation is provably infeasible: Obstacles (wall) inflated by clearance 0.5 m within bounds [0.0, 0.0, 0.0]..[10.0, 10.0, 9.0] completely disconnect start [1.0, 5.0, 2.0] from goal [9.0, 5.0, 2.0]."}
+{"timestamp": "2026-12-13T14:17:27.895286+00:00", "event": "run_started", "scene_path": "datasets/case_a.json", "request": "Find three routes and recommend the shortest.", "session_path": null}
+{"timestamp": "2026-12-13T14:17:27.970751+00:00", "event": "decision_summary", "scene_id": "A", "status": "error", "error_code": "LLM_FAILURE", "error_message": "LLM_API_KEY is required for 'openai' provider."}
+{"timestamp": "2026-12-13T14:17:54.529207+00:00", "event": "run_started", "scene_path": "datasets/case_a.json", "request": "Now find the route with the greatest clearance among the feasible routes.", "session_path": "sessions/session.json"}
+{"timestamp": "2026-12-13T14:17:54.596175+00:00", "event": "decision_summary", "scene_id": "B", "status": "error", "error_code": "LLM_FAILURE", "error_message": "LLM_API_KEY is required for 'openai' provider."}
+{"timestamp": "2026-12-13T14:17:55.548700+00:00", "event": "run_started", "scene_path": "datasets/case_a.json", "request": "Use case B obstacles and limit altitude to 4 m.", "session_path": "sessions/session.json"}
+{"timestamp": "2026-12-13T14:17:55.613721+00:00", "event": "decision_summary", "scene_id": "B", "status": "error", "error_code": "LLM_FAILURE", "error_message": "LLM_API_KEY is required for 'openai' provider."}
+{"timestamp": "2026-12-13T14:17:56.585662+00:00", "event": "run_started", "scene_path": "datasets/case_a.json", "request": "Find three routes and recommend the shortest.", "session_path": "sessions/session.json"}
+{"timestamp": "2026-12-13T14:17:56.665600+00:00", "event": "decision_summary", "scene_id": "B", "status": "error", "error_code": "LLM_FAILURE", "error_message": "LLM_API_KEY is required for 'openai' provider."}
+{"timestamp": "2026-12-13T14:18:07.195621+00:00", "event": "run_started", "scene_path": "datasets/case_c.json", "request": "Find three routes and recommend the shortest.", "session_path": null}
+{"timestamp": "2026-12-13T14:18:07.248829+00:00", "event": "decision_summary", "scene_id": "C", "status": "error", "error_code": "LLM_FAILURE", "error_message": "LLM_API_KEY is required for 'openai' provider."}
+{"timestamp": "2026-12-13T14:20:23.787070+00:00", "event": "run_started", "scene_path": "datasets/case_a.json", "request": "Find three routes and recommend the shortest.", "session_path": null}
+{"timestamp": "2026-12-13T14:20:23.842348+00:00", "event": "decision_summary", "scene_id": "A", "status": "error", "error_code": "LLM_FAILURE", "error_message": "LLM_API_KEY is required for 'openai' provider."}
+{"timestamp": "2026-12-13T14:23:02.277515+00:00", "event": "run_started", "scene_path": "datasets/case_a.json", "request": "Find three routes and recommend the shortest.", "session_path": null}
+{"timestamp": "2026-12-13T14:23:05.833365+00:00", "event": "tool_call", "tool": "generate_routes", "arguments": {"strategy": "visibility_graph", "max_candidates": 3}}
+{"timestamp": "2026-12-13T14:23:09.107071+00:00", "event": "tool_result", "tool": "generate_routes", "retry_attempt": 0, "ok": true, "summary": "attempt=1 strategy=visibility_graph cands=3"}
+{"timestamp": "2026-12-13T14:23:10.749830+00:00", "event": "tool_call", "tool": "validate_routes", "arguments": {}}
+{"timestamp": "2026-12-13T14:23:10.751832+00:00", "event": "route_validation", "attempt": 1, "route_id": "V1", "valid": true, "distinct": true, "length_m": 10.172, "min_clearance_m": 0.55}
+{"timestamp": "2026-12-13T14:23:10.766502+00:00", "event": "route_validation", "attempt": 1, "route_id": "V2", "valid": true, "distinct": true, "length_m": 10.172, "min_clearance_m": 0.55}
+{"timestamp": "2026-12-13T14:23:10.795625+00:00", "event": "route_validation", "attempt": 1, "route_id": "V3", "valid": true, "distinct": true, "length_m": 11.727, "min_clearance_m": 0.55}
+{"timestamp": "2026-12-13T14:23:10.795625+00:00", "event": "tool_result", "tool": "validate_routes", "retry_attempt": 0, "ok": true, "summary": "accepted=3 rejected=0 total_valid=3"}
+{"timestamp": "2026-12-13T14:23:12.341605+00:00", "event": "tool_call", "tool": "rank_routes", "arguments": {}}
+{"timestamp": "2026-12-13T14:23:12.342605+00:00", "event": "tool_result", "tool": "rank_routes", "retry_attempt": 0, "ok": true, "summary": "recommended=R1 count=3"}
+{"timestamp": "2026-12-13T14:23:14.375036+00:00", "event": "decision_summary", "scene_id": "A", "status": "ok", "preference": "shortest", "recommended_route_id": "R1", "valid_routes": 3, "rejected_routes": 0, "attempts": 1, "explanation": "Recommended route R1 (preference: shortest) among 3 distinct valid route(s): length 10.172 m, minimum clearance 0.550 m (1 attempt(s), 0 rejected)."}
+{"timestamp": "2026-12-13T14:24:52.949021+00:00", "event": "run_started", "scene_path": "datasets/case_a.json", "request": "Find three routes and recommend the shortest.", "session_path": "sessions/session.json"}
+{"timestamp": "2026-12-13T14:24:55.714025+00:00", "event": "tool_call", "tool": "generate_routes", "arguments": {"strategy": "visibility_graph", "max_candidates": 3}}
+{"timestamp": "2026-12-13T14:24:58.845110+00:00", "event": "tool_result", "tool": "generate_routes", "retry_attempt": 0, "ok": true, "summary": "attempt=1 strategy=visibility_graph cands=3"}
+{"timestamp": "2026-12-13T14:24:59.905362+00:00", "event": "tool_call", "tool": "validate_routes", "arguments": {}}
+{"timestamp": "2026-12-13T14:24:59.906365+00:00", "event": "route_validation", "attempt": 1, "route_id": "V1", "valid": true, "distinct": true, "length_m": 10.172, "min_clearance_m": 0.55}
+{"timestamp": "2026-12-13T14:24:59.919378+00:00", "event": "route_validation", "attempt": 1, "route_id": "V2", "valid": true, "distinct": true, "length_m": 10.172, "min_clearance_m": 0.55}
+{"timestamp": "2026-12-13T14:24:59.944410+00:00", "event": "route_validation", "attempt": 1, "route_id": "V3", "valid": true, "distinct": true, "length_m": 11.727, "min_clearance_m": 0.55}
+{"timestamp": "2026-12-13T14:24:59.945411+00:00", "event": "tool_result", "tool": "validate_routes", "retry_attempt": 0, "ok": true, "summary": "accepted=3 rejected=0 total_valid=3"}
+{"timestamp": "2026-12-13T14:25:03.104899+00:00", "event": "tool_call", "tool": "rank_routes", "arguments": {}}
+{"timestamp": "2026-12-13T14:25:03.105905+00:00", "event": "tool_result", "tool": "rank_routes", "retry_attempt": 0, "ok": true, "summary": "recommended=R1 count=3"}
+{"timestamp": "2026-12-13T14:25:06.256400+00:00", "event": "decision_summary", "scene_id": "A", "status": "ok", "preference": "shortest", "recommended_route_id": "R1", "valid_routes": 3, "rejected_routes": 0, "attempts": 1, "explanation": "Recommended route R1 (preference: shortest) among 3 distinct valid route(s): length 10.172 m, minimum clearance 0.550 m (1 attempt(s), 0 rejected)."}
+{"timestamp": "2026-12-13T14:25:10.888802+00:00", "event": "run_started", "scene_path": "datasets/case_a.json", "request": "Use case B obstacles and limit altitude to 4 m.", "session_path": "sessions/session.json"}
+{"timestamp": "2026-12-13T14:25:14.923382+00:00", "event": "tool_call", "tool": "update_constraints", "arguments": {"obstacles_from_case": "Case B", "max_altitude": 4.0}}
+{"timestamp": "2026-12-13T14:25:14.925384+00:00", "event": "tool_result", "tool": "update_constraints", "retry_attempt": 0, "ok": true, "summary": "updated=['obstacles=Case B', 'max_altitude=4.0']"}
+{"timestamp": "2026-12-13T14:25:17.250408+00:00", "event": "tool_call", "tool": "generate_routes", "arguments": {"strategy": "visibility_graph", "max_candidates": 3}}
+{"timestamp": "2026-12-13T14:25:21.188506+00:00", "event": "tool_result", "tool": "generate_routes", "retry_attempt": 0, "ok": true, "summary": "attempt=1 strategy=visibility_graph cands=3"}
+{"timestamp": "2026-12-13T14:25:22.810618+00:00", "event": "tool_call", "tool": "validate_routes", "arguments": {}}
+{"timestamp": "2026-12-13T14:25:22.811620+00:00", "event": "route_validation", "attempt": 1, "route_id": "V1", "valid": true, "distinct": true, "length_m": 10.101, "min_clearance_m": 0.5}
+{"timestamp": "2026-12-13T14:25:22.825632+00:00", "event": "route_validation", "attempt": 1, "route_id": "V2", "valid": true, "distinct": true, "length_m": 10.172, "min_clearance_m": 0.55}
+{"timestamp": "2026-12-13T14:25:22.859726+00:00", "event": "route_validation", "attempt": 1, "route_id": "V3", "valid": true, "distinct": true, "length_m": 13.835, "min_clearance_m": 0.624}
+{"timestamp": "2026-12-13T14:25:22.859726+00:00", "event": "tool_result", "tool": "validate_routes", "retry_attempt": 0, "ok": true, "summary": "accepted=3 rejected=0 total_valid=3"}
+{"timestamp": "2026-12-13T14:25:24.902149+00:00", "event": "tool_call", "tool": "rank_routes", "arguments": {}}
+{"timestamp": "2026-12-13T14:25:24.902149+00:00", "event": "tool_result", "tool": "rank_routes", "retry_attempt": 0, "ok": true, "summary": "recommended=R1 count=3"}
+{"timestamp": "2026-12-13T14:25:28.141409+00:00", "event": "decision_summary", "scene_id": "B", "status": "ok", "preference": "shortest", "recommended_route_id": "R1", "valid_routes": 3, "rejected_routes": 0, "attempts": 1, "explanation": "Recommended route R1 (preference: shortest) among 3 distinct valid route(s): length 10.101 m, minimum clearance 0.500 m (1 attempt(s), 0 rejected)."}
+{"timestamp": "2026-12-13T14:25:34.467903+00:00", "event": "run_started", "scene_path": "datasets/case_a.json", "request": "Now find the route with the greatest clearance among the feasible routes.", "session_path": "sessions/session.json"}
+{"timestamp": "2026-12-13T14:25:41.359373+00:00", "event": "tool_call", "tool": "update_constraints", "arguments": {"preference": "clearance"}}
+{"timestamp": "2026-12-13T14:25:41.359373+00:00", "event": "tool_result", "tool": "update_constraints", "retry_attempt": 0, "ok": true, "summary": "updated=['preference=clearance']"}
+{"timestamp": "2026-12-13T14:25:43.944864+00:00", "event": "tool_call", "tool": "generate_routes", "arguments": {"strategy": "visibility_graph", "max_candidates": 5}}
+{"timestamp": "2026-12-13T14:25:50.019228+00:00", "event": "tool_result", "tool": "generate_routes", "retry_attempt": 0, "ok": true, "summary": "attempt=1 strategy=visibility_graph cands=5"}
+{"timestamp": "2026-12-13T14:25:51.462113+00:00", "event": "tool_call", "tool": "validate_routes", "arguments": {}}
+{"timestamp": "2026-12-13T14:25:51.464113+00:00", "event": "route_validation", "attempt": 1, "route_id": "V1", "valid": true, "distinct": true, "length_m": 16.243, "min_clearance_m": 3.0}
+{"timestamp": "2026-12-13T14:25:51.509419+00:00", "event": "route_validation", "attempt": 1, "route_id": "V2", "valid": true, "distinct": true, "length_m": 17.305, "min_clearance_m": 3.0}
+{"timestamp": "2026-12-13T14:25:51.615942+00:00", "event": "route_validation", "attempt": 1, "route_id": "V3", "valid": true, "distinct": true, "length_m": 18.77, "min_clearance_m": 3.0}
+{"timestamp": "2026-12-13T14:25:51.786493+00:00", "event": "tool_result", "tool": "validate_routes", "retry_attempt": 0, "ok": true, "summary": "accepted=3 rejected=0 total_valid=3"}
+{"timestamp": "2026-12-13T14:25:53.674531+00:00", "event": "tool_call", "tool": "rank_routes", "arguments": {}}
+{"timestamp": "2026-12-13T14:25:53.675532+00:00", "event": "tool_result", "tool": "rank_routes", "retry_attempt": 0, "ok": true, "summary": "recommended=R1 count=3"}
+{"timestamp": "2026-12-13T14:25:56.998727+00:00", "event": "decision_summary", "scene_id": "B", "status": "ok", "preference": "clearance", "recommended_route_id": "R1", "valid_routes": 3, "rejected_routes": 0, "attempts": 1, "explanation": "Recommended route R1 (preference: clearance) among 3 distinct valid route(s): length 16.243 m, minimum clearance 3.000 m (1 attempt(s), 0 rejected)."}
+{"timestamp": "2026-12-13T14:30:12.226851+00:00", "event": "run_started", "scene_path": "datasets/case_c.json", "request": "Find three routes and recommend the shortest.", "session_path": null}
+{"timestamp": "2026-12-13T14:30:16.447104+00:00", "event": "tool_call", "tool": "check_feasibility", "arguments": {}}
+{"timestamp": "2026-12-13T14:30:16.449109+00:00", "event": "tool_result", "tool": "check_feasibility", "retry_attempt": 0, "ok": true, "summary": "proven_infeasible=True code=WALL_SEPARATES_START_GOAL"}
+{"timestamp": "2026-12-13T14:30:19.429798+00:00", "event": "decision_summary", "scene_id": "C", "status": "infeasible", "preference": "shortest", "recommended_route_id": null, "valid_routes": 0, "rejected_routes": 0, "attempts": 0, "explanation": "**Result: Proven infeasible \u2014 no routes found**\n\n`check_feasibility` returned:\n- `proven_infeasible: true`\n- `code: WALL_SEPARATES_START_GOAL`\n- Reason: \"Obstacles (wall) inflated by clearance 0.5 m within bounds [0.0, 0.0, 0.0]..[10.0, 10.0, 9.0] completely disconnect start [1.0, 5.0, 2.0] from goal [9.0, 5.0, 2.0].\"\n\nThe wall obstacle `min=[4.0, 0.0, 0.0], max=[6.0, 10.0, 10.0]` completely separates start from goal within the altitude limit, so no valid routes can be generated or ranked."}

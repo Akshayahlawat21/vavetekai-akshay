@@ -1,0 +1,18 @@
+# Environment & secrets (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Assignment PDF and interview prep notes
+*.pdf
+*interview*.md
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
